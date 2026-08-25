@@ -1,122 +1,124 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState } from "react";
+import { GeneralInfo } from "./components/GeneralInfo.jsx";
+import { Education } from "./components/Education.jsx";
+import { Experience } from "./components/Experience.jsx";
+import { Preview } from "./components/Preview.jsx";
 
-function App() {
-  const [count, setCount] = useState(0)
+import "./styles/Information.css";
+import "./styles/App.css";
+import "./styles/Preview.css";
+
+export function App() {
+  const [generalInfo, setGeneralInfo] = useState({
+    fullName: "",
+    email: "",
+    phoneNumber: "",
+    location: "",
+  });
+
+  const [education, setEducation] = useState([
+    {
+      id: crypto.randomUUID(),
+      school: "",
+      major: "",
+      start: "",
+      end: "",
+    },
+  ]);
+
+  const [experience, setExperience] = useState([
+    {
+      id: crypto.randomUUID(),
+      company: "",
+      start: "",
+      end: "",
+      position: "",
+      description: "",
+    },
+  ]);
+
+  const [hasStarted, setHasStarted] = useState(false);
+
+  const handleGeneral = (e) => {
+    if (!hasStarted) setHasStarted(true);
+    const { name, value } = e.target;
+    setGeneralInfo((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const addEducation = () => {
+    if (!hasStarted) setHasStarted(true);
+    setEducation((prev) => [
+      ...prev,
+      { id: crypto.randomUUID(), school: "", major: "", start: "", end: "" },
+    ]);
+  };
+
+  const handleEducation = (id, fieldName, value) => {
+    if (!hasStarted) setHasStarted(true);
+    setEducation((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, [fieldName]: value } : item,
+      ),
+    );
+  };
+
+  const addExperience = () => {
+    if (!hasStarted) setHasStarted(true);
+    setExperience((prev) => [
+      ...prev,
+      {
+        id: crypto.randomUUID(),
+        company: "",
+        start: "",
+        end: "",
+        position: "",
+        description: "",
+      },
+    ]);
+  };
+
+  const handleExperience = (id, fieldName, value) => {
+    if (!hasStarted) setHasStarted(true);
+    setExperience((prev) =>
+      prev.map((item) =>
+        item.id === id ? { ...item, [fieldName]: value } : item,
+      ),
+    );
+  };
+
+  const deleteEducation = (id) => {
+    setEducation((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const deleteExperience = (id) => {
+    setExperience((prev) => prev.filter((item) => item.id !== id));
+  };
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    <div className="content">
+      <div className="Info">
+        <GeneralInfo data={generalInfo} onChange={handleGeneral} />
+        <Education
+          data={education}
+          onChange={handleEducation}
+          onAdd={addEducation}
+          onDelete={deleteEducation}
+        />
+        <Experience
+          data={experience}
+          onChange={handleExperience}
+          onAdd={addExperience}
+          onDelete={deleteExperience}
+        />
+      </div>
+      <div className="Preview">
+        <Preview
+          hasStarted={hasStarted}
+          generalInfo={generalInfo}
+          education={education}
+          experience={experience}
+        />
+      </div>
+    </div>
+  );
 }
-
-export default App
